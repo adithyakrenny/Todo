@@ -11,3 +11,6 @@ def index(request):
     return render(request, 'index.html', {'task': task})
 def view(request):
     return render(request, 'views.html')
+def delete(request, id):
+    Task.objects.filter(id=id).delete()
+    return redirect('index')
